@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Блок с вопросом -->
+    <LinearLayout android:id="@+id/layoutQuestion"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Прогресс -->
+        <TextView android:id="@+id/tvProgress"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="Вопрос 1 / 15  ✅ 0"
+            android:textColor="@color/on_surface_variant" android:textSize="14sp"
+            android:gravity="center" android:layout_marginBottom="12dp" />
+
+        <!-- Вопрос -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center" android:padding="24dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🏛 KNM" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="12dp" />
+
+                <TextView android:id="@+id/tvQuestion"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Welk nummer bel je bij een noodgeval?"
+                    android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="@color/on_surface" android:gravity="center"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView android:id="@+id/tvQuestionRu"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Какой номер при чрезвычайной ситуации?"
+                    android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:gravity="center" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Варианты ответа -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnA"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginBottom="8dp" android:text="A. 112"
+            android:textSize="16sp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnB"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginBottom="8dp" android:text="B. 911"
+            android:textSize="16sp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnC"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginBottom="8dp" android:text="C. 999"
+            android:textSize="16sp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnD"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:text="D. 100"
+            android:textSize="16sp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+    </LinearLayout>
+
+    <!-- Экран результата -->
+    <LinearLayout android:id="@+id/layoutResult"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🏛 Тест завершён!" android:textSize="26sp"
+            android:textColor="@color/on_surface" android:layout_marginBottom="16dp" />
+
+        <TextView android:id="@+id/tvResult"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Результат: 0 / 15" android:textSize="20sp"
+            android:textColor="@color/accent" android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView android:id="@+id/tvResultMsg"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textSize="16sp" android:textColor="@color/on_surface_variant"
+            android:gravity="center" android:layout_marginBottom="24dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRestart"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="🔄 Пройти снова" />
+
+    </LinearLayout>
+
+</LinearLayout>

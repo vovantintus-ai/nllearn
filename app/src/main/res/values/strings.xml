@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">NL Learn</string>
+
+    <!-- Bottom nav -->
+    <string name="tab_home">Home</string>
+    <string name="tab_vocabulary">Words</string>
+    <string name="tab_flashcards">Cards</string>
+    <string name="tab_exercise">Test</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_pronunciation">Speech</string>
+    <string name="tab_writing">Writing</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="home_streak">🔥 %d days in a row</string>
+    <string name="home_today_progress">Today: %d / %d words</string>
+    <string name="home_total_learned">%d / %d words learned</string>
+    <string name="home_new_words">New words: %d</string>
+    <string name="home_word_of_day">Word of the day</string>
+    <string name="home_word_of_day_hint">Tap 👇 to hear the word</string>
+    <string name="home_btn_word_of_day">🔊 Word of the day</string>
+    <string name="home_sections">Sections</string>
+    <string name="home_btn_flashcards">🃏 Cards</string>
+    <string name="home_btn_test">✏️ Test</string>
+    <string name="home_btn_dialogues">💬 Dialogues</string>
+    <string name="home_btn_knm">🏛 KNM</string>
+    <string name="home_btn_vocabulary">📚 Vocabulary</string>
+    <string name="home_btn_progress">📊 Progress</string>
+    <string name="home_btn_pronunciation">🎤 Pronunciation</string>
+    <string name="home_btn_writing">✍️ Writing</string>
+    <string name="home_gosha_title">Gosha — AI assistant</string>
+    <string name="home_gosha_subtitle">Ask about words, grammar, exam</string>
+
+    <!-- Flashcard -->
+    <string name="card_new">New</string>
+    <string name="card_show_translation">Show translation</string>
+    <string name="card_knew">✅ Knew it!</string>
+    <string name="card_didnt_know">❌ Didn\'t know</string>
+    <string name="card_back">◀ Back</string>
+    <string name="card_next">Next ▶</string>
+    <string name="card_session_done">🎉 Session complete!</string>
+    <string name="card_again">🔄 Again</string>
+
+    <!-- Exercise -->
+    <string name="exercise_translate">Translate to English:</string>
+
+    <!-- Progress -->
+    <string name="progress_title">📊 Progress</string>
+    <string name="progress_total_lessons">lessons total</string>
+    <string name="progress_today">today</string>
+    <string name="progress_streak">days in a row</string>
+    <string name="progress_calendar">📅 Study calendar</string>
+    <string name="progress_studied">studied</string>
+    <string name="progress_missed">missed</string>
+    <string name="progress_vocabulary">Vocabulary</string>
+    <string name="progress_total_words">📚 Total words: %d</string>
+    <string name="progress_learned">✅ Learned: %d</string>
+    <string name="progress_learning">🔄 Learning: %d</string>
+    <string name="progress_new">🆕 New: %d</string>
+    <string name="progress_seen">👁 Seen times: %d</string>
+    <string name="progress_accuracy">🎯 Accuracy: %d%%</string>
+    <string name="progress_active_days">📅 Active days: %d</string>
+    <string name="progress_level">🏆 Level: %s</string>
+    <string name="progress_last7">Last 7 days:</string>
+
+    <!-- Vocabulary -->
+    <string name="vocabulary_count">%d words</string>
+
+    <!-- Dialogue -->
+    <string name="dialogue_title">💬 Dialogues</string>
+    <string name="dialogue_choose">Choose a dialogue for practice:</string>
+    <string name="dialogue_repeat">🔊 Repeat</string>
+    <string name="dialogue_next">Next →</string>
+
+    <!-- KNM -->
+    <string name="knm_question">Question %d / %d  ✅ %d</string>
+    <string name="knm_done">🏛 Test complete!</string>
+    <string name="knm_result">Result: %d / %d</string>
+    <string name="knm_again">🔄 Try again</string>
+
+    <!-- Pronunciation -->
+    <string name="pronunciation_listen">🔊 Listen</string>
+    <string name="pronunciation_slow">🐢 Slow</string>
+    <string name="pronunciation_speak">🎤 Speak!</string>
+    <string name="pronunciation_back">◀ Back</string>
+    <string name="pronunciation_next">Next ▶</string>
+
+    <!-- Writing -->
+    <string name="writing_prompt">Write in Dutch:</string>
+    <string name="writing_correct">✅ Correct!</string>
+    <string name="writing_check">✔ Check</string>
+    <string name="writing_back">◀ Back</string>
+    <string name="writing_next">Next ▶</string>
+    <string name="writing_done">✍️ Test complete!</string>
+    <string name="writing_again">🔄 Again</string>
+
+    <!-- Gosha -->
+    <string name="gosha_title">🤖 Gosha — AI assistant</string>
+    <string name="gosha_hint">Ask Gosha…</string>
+    <string name="gosha_thinking">Gosha is thinking…</string>
+
+    <!-- Settings -->
+    <string name="settings_title">⚙️ Settings</string>
+    <string name="settings_language">🌐 Interface language</string>
+    <string name="settings_daily_goal">Daily goal (words)</string>
+    <string name="settings_tts_speed">TTS speed</string>
+    <string name="settings_reset">⚠️ Reset progress</string>
+    <string name="settings_reset_confirm">Reset all progress? Words remain but learning progress will be cleared.</string>
+    <string name="settings_reset_title">Confirm</string>
+    <string name="settings_btn_reset">Reset</string>
+    <string name="settings_btn_cancel">Cancel</string>
+</resources>

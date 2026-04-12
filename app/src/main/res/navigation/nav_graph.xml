@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment android:id="@+id/homeFragment"
+        android:name="com.nl.learn.ui.home.HomeFragment"
+        android:label="Главная">
+        <action android:id="@+id/action_home_to_flashcard" app:destination="@id/flashcardFragment" />
+        <action android:id="@+id/action_home_to_gosha" app:destination="@id/goshaFragment" />
+        <action android:id="@+id/action_home_to_vocabulary" app:destination="@id/vocabularyFragment" />
+        <action android:id="@+id/action_home_to_exercise" app:destination="@id/exerciseFragment" />
+        <action android:id="@+id/action_home_to_dialogue" app:destination="@id/dialogueFragment" />
+        <action android:id="@+id/action_home_to_knm" app:destination="@id/knmFragment" />
+        <action android:id="@+id/action_home_to_progress" app:destination="@id/progressFragment" />
+        <action android:id="@+id/action_home_to_pronunciation" app:destination="@id/pronunciationFragment" />
+        <action android:id="@+id/action_home_to_settings" app:destination="@id/settingsFragment" />
+        <action android:id="@+id/action_home_to_writing" app:destination="@id/writingFragment" />
+    </fragment>
+
+    <fragment android:id="@+id/vocabularyFragment"
+        android:name="com.nl.learn.ui.vocabulary.VocabularyFragment"
+        android:label="Словарь" />
+
+    <fragment android:id="@+id/flashcardFragment"
+        android:name="com.nl.learn.ui.flashcard.FlashcardFragment"
+        android:label="Карточки" />
+
+    <fragment android:id="@+id/exerciseFragment"
+        android:name="com.nl.learn.ui.exercise.ExerciseFragment"
+        android:label="Упражнения" />
+
+    <fragment android:id="@+id/progressFragment"
+        android:name="com.nl.learn.ui.progress.ProgressFragment"
+        android:label="Прогресс" />
+
+    <fragment android:id="@+id/dialogueFragment"
+        android:name="com.nl.learn.ui.dialogue.DialogueFragment"
+        android:label="Диалоги" />
+
+    <fragment android:id="@+id/knmFragment"
+        android:name="com.nl.learn.ui.knm.KnmFragment"
+        android:label="KNM Тест" />
+
+    <fragment android:id="@+id/pronunciationFragment"
+        android:name="com.nl.learn.ui.pronunciation.PronunciationFragment"
+        android:label="Произношение" />
+
+    <fragment android:id="@+id/settingsFragment"
+        android:name="com.nl.learn.ui.settings.SettingsFragment"
+        android:label="Настройки" />
+
+    <fragment android:id="@+id/writingFragment"
+        android:name="com.nl.learn.ui.writing.WritingFragment"
+        android:label="Написание" />
+
+    <fragment android:id="@+id/goshaFragment"
+        android:name="com.nl.learn.ui.gosha.GoshaFragment"
+        android:label="Гоша AI" />
+
+</navigation>

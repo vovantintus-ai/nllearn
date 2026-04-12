@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical"
+        android:layout_marginBottom="4dp">
+
+        <TextView android:id="@+id/tvSpeaker"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="👤 A:" android:textSize="13sp" android:textStyle="bold"
+            android:textColor="@color/accent" android:layout_marginEnd="8dp" />
+
+        <TextView android:id="@+id/tvLineDutch"
+            android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:text="Goedemorgen!"
+            android:textSize="16sp" android:textColor="@color/on_surface" />
+
+        <ImageButton android:id="@+id/btnSpeakLine"
+            android:layout_width="32dp" android:layout_height="32dp"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+    </LinearLayout>
+
+    <TextView android:id="@+id/tvLineRussian"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:text="Доброе утро!" android:textSize="13sp"
+        android:textColor="@color/on_surface_variant"
+        android:paddingStart="28dp" />
+
+</LinearLayout>

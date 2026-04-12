@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App -->
+    <string name="app_name">NL Learn</string>
+
+    <!-- Bottom nav -->
+    <string name="tab_home">Главная</string>
+    <string name="tab_vocabulary">Слова</string>
+    <string name="tab_flashcards">Карточки</string>
+    <string name="tab_exercise">Тест</string>
+    <string name="tab_progress">Прогресс</string>
+    <string name="tab_pronunciation">Речь</string>
+    <string name="tab_writing">Письмо</string>
+    <string name="tab_settings">Настройки</string>
+
+    <!-- Home -->
+    <string name="home_streak">🔥 %d дней подряд</string>
+    <string name="home_today_progress">Сегодня: %d / %d слов</string>
+    <string name="home_total_learned">%d / %d слов выучено</string>
+    <string name="home_new_words">Новых слов: %d</string>
+    <string name="home_word_of_day">Woord van de dag</string>
+    <string name="home_word_of_day_hint">Нажми 👇 чтобы услышать слово</string>
+    <string name="home_btn_word_of_day">🔊 Слово дня</string>
+    <string name="home_sections">Разделы</string>
+    <string name="home_btn_flashcards">🃏 Карточки</string>
+    <string name="home_btn_test">✏️ Тест</string>
+    <string name="home_btn_dialogues">💬 Диалоги</string>
+    <string name="home_btn_knm">🏛 KNM</string>
+    <string name="home_btn_vocabulary">📚 Словарь</string>
+    <string name="home_btn_progress">📊 Прогресс</string>
+    <string name="home_btn_pronunciation">🎤 Произношение</string>
+    <string name="home_btn_writing">✍️ Написание</string>
+    <string name="home_gosha_title">Гоша — AI помощник</string>
+    <string name="home_gosha_subtitle">Спроси про слова, грамматику, экзамен</string>
+
+    <!-- Flashcard -->
+    <string name="card_new">Новое</string>
+    <string name="card_show_translation">Показать перевод</string>
+    <string name="card_knew">✅ Знал!</string>
+    <string name="card_didnt_know">❌ Не знал</string>
+    <string name="card_back">◀ Назад</string>
+    <string name="card_next">Вперёд ▶</string>
+    <string name="card_session_done">🎉 Сессия завершена!</string>
+    <string name="card_again">🔄 Ещё раз</string>
+
+    <!-- Exercise -->
+    <string name="exercise_translate">Переведи на русский:</string>
+
+    <!-- Progress -->
+    <string name="progress_title">📊 Прогресс</string>
+    <string name="progress_total_lessons">уроков всего</string>
+    <string name="progress_today">сегодня</string>
+    <string name="progress_streak">дней подряд</string>
+    <string name="progress_calendar">📅 Календарь занятий</string>
+    <string name="progress_studied">занятие</string>
+    <string name="progress_missed">пропуск</string>
+    <string name="progress_vocabulary">Словарный запас</string>
+    <string name="progress_total_words">📚 Всего слов: %d</string>
+    <string name="progress_learned">✅ Выучено: %d</string>
+    <string name="progress_learning">🔄 Изучается: %d</string>
+    <string name="progress_new">🆕 Новых: %d</string>
+    <string name="progress_seen">👁 Изучено раз: %d</string>
+    <string name="progress_accuracy">🎯 Точность: %d%%</string>
+    <string name="progress_active_days">📅 Активных дней: %d</string>
+    <string name="progress_level">🏆 Уровень: %s</string>
+    <string name="progress_last7">Последние 7 дней:</string>
+
+    <!-- Vocabulary -->
+    <string name="vocabulary_count">%d слов</string>
+
+    <!-- Dialogue -->
+    <string name="dialogue_title">💬 Диалоги</string>
+    <string name="dialogue_choose">Выбери диалог для практики:</string>
+    <string name="dialogue_repeat">🔊 Повтор</string>
+    <string name="dialogue_next">Дальше →</string>
+
+    <!-- KNM -->
+    <string name="knm_question">Вопрос %d / %d  ✅ %d</string>
+    <string name="knm_done">🏛 Тест завершён!</string>
+    <string name="knm_result">Результат: %d / %d</string>
+    <string name="knm_again">🔄 Пройти снова</string>
+
+    <!-- Pronunciation -->
+    <string name="pronunciation_listen">🔊 Слушать</string>
+    <string name="pronunciation_slow">🐢 Медленно</string>
+    <string name="pronunciation_speak">🎤 Говори!</string>
+    <string name="pronunciation_back">◀ Назад</string>
+    <string name="pronunciation_next">Вперёд ▶</string>
+
+    <!-- Writing -->
+    <string name="writing_prompt">Напиши по-нидерландски:</string>
+    <string name="writing_correct">✅ Правильно!</string>
+    <string name="writing_check">✔ Проверить</string>
+    <string name="writing_back">◀ Назад</string>
+    <string name="writing_next">Вперёд ▶</string>
+    <string name="writing_done">✍️ Тест завершён!</string>
+    <string name="writing_again">🔄 Ещё раз</string>
+
+    <!-- Gosha -->
+    <string name="gosha_title">🤖 Гоша — AI помощник</string>
+    <string name="gosha_hint">Спроси Гошу…</string>
+    <string name="gosha_thinking">Гоша думает…</string>
+
+    <!-- Settings -->
+    <string name="settings_title">⚙️ Настройки</string>
+    <string name="settings_language">🌐 Язык интерфейса</string>
+    <string name="settings_daily_goal">Цель в день (слов)</string>
+    <string name="settings_tts_speed">Скорость TTS</string>
+    <string name="settings_reset">⚠️ Сбросить прогресс</string>
+    <string name="settings_reset_confirm">Сбросить весь прогресс? Слова останутся, но прогресс обучения обнулится.</string>
+    <string name="settings_reset_title">Подтверждение</string>
+    <string name="settings_btn_reset">Сбросить</string>
+    <string name="settings_btn_cancel">Отмена</string>
+</resources>

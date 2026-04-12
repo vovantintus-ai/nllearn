@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NL Learn</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_vocabulary">Words</string>
+    <string name="tab_flashcards">Cards</string>
+    <string name="tab_exercise">Quiz</string>
+    <string name="tab_progress">Progress</string>
+    <string name="tab_pronunciation">Speech</string>
+    <string name="tab_writing">Writing</string>
+    <string name="tab_settings">Settings</string>
+</resources>

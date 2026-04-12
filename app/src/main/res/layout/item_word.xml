@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Информация о слове -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+
+                <TextView android:id="@+id/tvDutch"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="hallo" android:textSize="18sp" android:textStyle="bold"
+                    android:textColor="@color/on_surface" android:layout_marginEnd="8dp" />
+
+                <TextView android:id="@+id/tvBox"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📦" android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <TextView android:id="@+id/tvRussian"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="привет" android:textSize="14sp"
+                android:textColor="@color/accent" android:layout_marginTop="2dp" />
+
+            <TextView android:id="@+id/tvTopic"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Приветствия" android:textSize="11sp"
+                android:textColor="@color/on_surface_variant" android:layout_marginTop="2dp" />
+
+            <TextView android:id="@+id/tvLevel"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="A1" android:textSize="10sp"
+                android:textColor="@color/accent" android:layout_marginTop="1dp" />
+
+        </LinearLayout>
+
+        <!-- Кнопки -->
+        <ImageButton android:id="@+id/btnSpeak"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:layout_marginEnd="4dp" />
+
+        <ImageButton android:id="@+id/btnFavorite"
+            android:layout_width="36dp" android:layout_height="36dp"
+            android:src="@android:drawable/btn_star_big_off"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

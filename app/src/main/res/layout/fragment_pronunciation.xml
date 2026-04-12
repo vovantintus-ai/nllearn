@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Прогресс + попытки -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <TextView android:id="@+id/tvProgress"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1 / 20" android:textSize="14sp"
+                android:textColor="@color/on_surface_variant" />
+
+            <TextView android:id="@+id/tvAttempts"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="" android:textSize="13sp"
+                android:textColor="@color/accent"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+        <!-- Карточка слова -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            app:cardBackgroundColor="@color/card_bg"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="8dp"
+            android:layout_marginBottom="12dp">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+                android:orientation="vertical" android:gravity="center" android:padding="20dp">
+
+                <TextView android:id="@+id/tvDutchWord"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="hallo" android:textSize="44sp" android:textStyle="bold"
+                    android:textColor="@color/on_surface" android:gravity="center"
+                    android:layout_marginBottom="6dp" />
+
+                <TextView android:id="@+id/tvTranscription"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="[хал-ло]" android:textSize="17sp"
+                    android:textColor="@color/accent" android:gravity="center"
+                    android:fontFamily="monospace"
+                    android:layout_marginBottom="10dp" />
+
+                <TextView android:id="@+id/tvRussianWord"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="привет" android:textSize="20sp"
+                    android:textColor="@color/on_surface_variant" android:gravity="center" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопки: слушать -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="8dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnListen"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1" android:layout_marginEnd="6dp"
+                android:text="@string/pronunciation_listen" android:textSize="14sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnListenSlow"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="52dp"
+                android:layout_weight="1"
+                android:text="@string/pronunciation_slow" android:textSize="14sp" />
+
+        </LinearLayout>
+
+        <!-- Кнопка: Говори (полная ширина) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSpeak"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="@string/pronunciation_speak"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:backgroundTint="@color/accent"
+            android:layout_marginBottom="10dp" />
+
+        <!-- ProgressBar (пока слушает) -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginBottom="4dp" />
+
+        <!-- Карточка фидбека -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="4dp"
+            android:layout_marginBottom="10dp"
+            android:visibility="gone">
+
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <!-- Оценка: 🎉 95% -->
+                <TextView android:id="@+id/tvFeedbackScore"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="" android:textSize="28sp" android:textStyle="bold"
+                    android:layout_gravity="center"
+                    android:layout_marginBottom="4dp" />
+
+                <!-- Сообщение: "Отлично!" -->
+                <TextView android:id="@+id/tvFeedbackMessage"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="" android:textSize="16sp"
+                    android:textColor="@color/on_surface"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:layout_marginBottom="10dp" />
+
+                <!-- Цветной diff: что слышу vs что надо -->
+                <TextView android:id="@+id/tvFeedbackDiff"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="" android:textSize="15sp"
+                    android:fontFamily="monospace"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="10dp"
+                    android:visibility="gone" />
+
+                <!-- Подсказки произношения (динамически добавляются) -->
+                <LinearLayout android:id="@+id/layoutTips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Навигация -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPrev"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginEnd="4dp"
+                android:text="◀ Назад" android:textSize="13sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnShuffle"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="1" android:layout_marginEnd="4dp"
+                android:text="🔀" android:textSize="16sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnNext"
+                android:layout_width="0dp" android:layout_height="48dp"
+                android:layout_weight="2"
+                android:text="Вперёд ▶" android:textSize="13sp"
+                android:backgroundTint="@color/accent" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Приветствие -->
+        <TextView android:id="@+id/tvGreeting"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Goedemorgen!" android:textSize="28sp" android:textStyle="bold"
+            android:textColor="@color/on_surface" android:layout_marginBottom="4dp" />
+
+        <TextView android:id="@+id/tvStreak"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/home_streak" android:textSize="16sp"
+            android:textColor="@color/streak_orange" android:layout_marginBottom="16dp" />
+
+        <!-- Прогресс сегодня -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvTodayProgress"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_today_progress" android:textSize="15sp"
+                    android:textColor="@color/on_surface" android:layout_marginBottom="8dp" />
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressToday"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:indicatorColor="@color/accent" app:trackColor="@color/surface_variant" />
+                <TextView android:id="@+id/tvTotalLearned"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_total_learned" android:textSize="13sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginTop="8dp" />
+                <TextView android:id="@+id/tvNewWords"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_new_words" android:textSize="13sp"
+                    android:textColor="@color/on_surface_variant" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Слово дня -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/card_bg" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp" android:gravity="center">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_word_of_day" android:textSize="12sp"
+                    android:textColor="@color/on_surface_variant" />
+                <TextView android:id="@+id/tvWordOfDay"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_word_of_day_hint" android:textSize="18sp"
+                    android:textColor="@color/on_surface" android:gravity="center"
+                    android:layout_marginVertical="8dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnWordOfDay"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/home_btn_word_of_day" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Кнопки разделов -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/home_sections" android:textSize="14sp" android:textColor="@color/on_surface_variant"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartFlashcards"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_flashcards" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExercise"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_test" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="4dp">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDialogues"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_dialogues" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKnm"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_knm" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVocabulary"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_vocabulary" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProgress"
+                android:layout_width="0dp" android:layout_height="80dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_progress" android:textSize="14sp"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_margin="4dp" />
+        </LinearLayout>
+
+        <!-- Гоша AI -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="#1A6650"
+            app:cardCornerRadius="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp">
+            <LinearLayout
+                android:id="@+id/cardGosha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="16dp"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🤖"
+                    android:textSize="32sp" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_gosha_title"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/home_gosha_subtitle"
+                        android:textSize="12sp"
+                        android:textColor="#AAFFFFFF" />
+                </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="›"
+                    android:textSize="24sp"
+                    android:textColor="#FFFFFF" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Произношение + Написание -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="4dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnPronunciation"
+                android:layout_width="0dp" android:layout_height="70dp"
+                android:layout_weight="1" android:layout_marginEnd="4dp"
+                android:text="@string/home_btn_pronunciation" android:textSize="14sp"
+                android:backgroundTint="@color/accent" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnWriting"
+                android:layout_width="0dp" android:layout_height="70dp"
+                android:layout_weight="1"
+                android:text="@string/home_btn_writing" android:textSize="14sp"
+                android:backgroundTint="@color/streak_orange" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

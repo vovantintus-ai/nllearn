@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment"
+        android:title="@string/tab_home"
+        android:icon="@android:drawable/ic_menu_today" />
+    <item android:id="@+id/vocabularyFragment"
+        android:title="@string/tab_vocabulary"
+        android:icon="@android:drawable/ic_menu_sort_by_size" />
+    <item android:id="@+id/writingFragment"
+        android:title="@string/tab_writing"
+        android:icon="@android:drawable/ic_menu_edit" />
+    <item android:id="@+id/pronunciationFragment"
+        android:title="@string/tab_pronunciation"
+        android:icon="@android:drawable/ic_btn_speak_now" />
+    <item android:id="@+id/settingsFragment"
+        android:title="@string/tab_settings"
+        android:icon="@android:drawable/ic_menu_preferences" />
+</menu>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- NL tulip / flag icon for Dutch learning app -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,20 C54,20 42,35 42,48 C42,58 47,65 54,68 C61,65 66,58 66,48 C66,35 54,20 54,20Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,55 L64,55 L64,85 L44,85 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M38,55 L44,55 L44,70 Q38,70 38,55Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M64,55 L70,55 Q70,70 64,70 L64,55Z" />
+    <!-- NL text -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M26,20 L30,20 L30,35 L26,35 Z
+                         M26,20 L38,35 L38,20 L42,20 L42,35 L38,35 Z" />
+</vector>

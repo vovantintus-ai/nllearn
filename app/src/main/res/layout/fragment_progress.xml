@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="16dp">
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="@string/progress_title" android:textSize="22sp" android:textStyle="bold"
+            android:textColor="@color/on_surface" android:layout_marginBottom="16dp" />
+
+        <!-- Уроки и стрик -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginBottom="12dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🎓" android:textSize="24sp" />
+                    <TextView android:id="@+id/tvLessonsTotal"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="20sp" android:textStyle="bold"
+                        android:textColor="@color/accent" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/progress_total_lessons" android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant" android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginEnd="6dp"
+                app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="📖" android:textSize="24sp" />
+                    <TextView android:id="@+id/tvLessonsToday"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="20sp" android:textStyle="bold"
+                        android:textColor="@color/streak_orange" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/progress_today" android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant" android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1"
+                app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:gravity="center" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="🔥" android:textSize="24sp" />
+                    <TextView android:id="@+id/tvStreak"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="0" android:textSize="20sp" android:textStyle="bold"
+                        android:textColor="@color/streak_orange" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="@string/progress_streak" android:textSize="10sp"
+                        android:textColor="@color/on_surface_variant" android:gravity="center" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- Календарь -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="12dp">
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical"
+                    android:layout_marginBottom="8dp">
+                    <TextView android:layout_width="0dp" android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/progress_calendar" android:textSize="14sp"
+                        android:textColor="@color/on_surface" android:textStyle="bold" />
+                    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:orientation="horizontal" android:gravity="center_vertical">
+                        <View android:layout_width="10dp" android:layout_height="10dp"
+                            android:background="#1B5E20" android:layout_marginEnd="4dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/progress_studied" android:textSize="10sp"
+                            android:textColor="@color/on_surface_variant" android:layout_marginEnd="8dp" />
+                        <View android:layout_width="10dp" android:layout_height="10dp"
+                            android:background="#B71C1C" android:layout_marginEnd="4dp" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="@string/progress_missed" android:textSize="10sp"
+                            android:textColor="@color/on_surface_variant" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Сетка календаря (7 колонок) -->
+                <GridLayout android:id="@+id/calendarGrid"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:columnCount="7"
+                    android:useDefaultMargins="false" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Словарный запас -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/progress_vocabulary" android:textSize="15sp" android:textStyle="bold"
+                    android:textColor="@color/on_surface" android:layout_marginBottom="8dp" />
+
+                <TextView android:id="@+id/tvTotalWords"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📚 Всего слов: 0" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="3dp" />
+                <TextView android:id="@+id/tvLearned"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="✅ Выучено: 0" android:textSize="14sp"
+                    android:textColor="@color/correct_green" android:layout_marginBottom="3dp" />
+                <TextView android:id="@+id/tvInProgress"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🔄 Изучается: 0" android:textSize="14sp"
+                    android:textColor="@color/accent" android:layout_marginBottom="3dp" />
+                <TextView android:id="@+id/tvNew"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🆕 Новых: 0" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="3dp" />
+                <TextView android:id="@+id/tvTotalStudied"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="👁 Изучено раз: 0" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="3dp" />
+                <TextView android:id="@+id/tvAccuracy"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🎯 Точность: 0%" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="8dp" />
+                <TextView android:id="@+id/tvActiveDays"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="📅 Активных дней: 0" android:textSize="14sp"
+                    android:textColor="@color/on_surface_variant" android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressLearned"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    app:indicatorColor="@color/correct_green" app:trackColor="@color/surface_variant" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Уровень -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvCurrentLevel"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="🏆 Уровень: A0" android:textSize="16sp"
+                    android:textColor="@color/accent" android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Последние 7 дней -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface" app:cardCornerRadius="12dp"
+            android:layout_marginBottom="12dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="vertical" android:padding="16dp">
+                <TextView android:id="@+id/tvLast7Days"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="@string/progress_last7" android:textSize="13sp"
+                    android:textColor="@color/on_surface_variant"
+                    android:fontFamily="monospace" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>
