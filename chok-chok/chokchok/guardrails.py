@@ -79,7 +79,7 @@ class SpendTracker:
 
     def _load(self) -> dict:
         try:
-            data = json.loads(self.path.read_text())
+            data = json.loads(self.path.read_text(encoding="utf-8"))
         except (FileNotFoundError, ValueError):
             data = {}
         if data.get("day") != self._today():
@@ -100,7 +100,7 @@ class SpendTracker:
         data = self._load()
         data["spent_eur"] = float(data["spent_eur"]) + cost
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(data))
+        self.path.write_text(json.dumps(data), encoding="utf-8")
         return cost
 
 
@@ -118,5 +118,5 @@ class AuditLog:
             **details,
         }
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a") as fh:
+        with self.path.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(entry, ensure_ascii=False) + "\n")

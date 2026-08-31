@@ -14,7 +14,9 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
+from pathlib import Path
 
 from .adapters import (
     MockMollie,
@@ -29,6 +31,27 @@ from .agents.support import SupportAgent
 from .brain import FakeBrain
 from .config import Settings
 from .guardrails import AuditLog, BudgetExceededError, SpendTracker
+
+
+def load_dotenv(path: Path | None = None) -> None:
+    """Load KEY=VALUE lines from chok-chok/.env into os.environ (no dependency).
+
+    Secrets live only in .env (git-ignored); existing environment variables win,
+    so an explicitly exported value is never overwritten.
+    """
+    env_path = path or Path(__file__).resolve().parent.parent / ".env"
+    try:
+        lines = env_path.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return
+    for line in lines:
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
 
 
 def build_context(dry_run: bool):
@@ -50,6 +73,7 @@ def build_context(dry_run: bool):
 
 
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="chokchok")
     parser.add_argument(
         "command",

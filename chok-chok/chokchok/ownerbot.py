@@ -49,7 +49,7 @@ class SettingsStore:
 
     def load(self) -> dict:
         try:
-            return json.loads(self.path.read_text())
+            return json.loads(self.path.read_text(encoding="utf-8"))
         except (FileNotFoundError, ValueError):
             return {}
 
@@ -57,7 +57,7 @@ class SettingsStore:
         data = self.load()
         data[key] = value
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
     def format(self) -> str:
         data = self.load()
@@ -72,7 +72,7 @@ PLAN_TEXT = (
 
 
 def load_catalog() -> dict:
-    return json.loads(CATALOG_PATH.read_text())
+    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
 
 
 TASKS_PATH = STATE_DIR / "tasks.jsonl"
@@ -84,13 +84,13 @@ def append_task(text: str) -> None:
 
     TASKS_PATH.parent.mkdir(parents=True, exist_ok=True)
     entry = {"ts": _dt.datetime.now(_dt.timezone.utc).isoformat(), "task": text, "status": "new"}
-    with TASKS_PATH.open("a") as fh:
+    with TASKS_PATH.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
 def read_new_tasks() -> list[dict]:
     try:
-        lines = TASKS_PATH.read_text().splitlines()
+        lines = TASKS_PATH.read_text(encoding="utf-8").splitlines()
     except FileNotFoundError:
         return []
     return [json.loads(line) for line in lines if line and json.loads(line).get("status") == "new"]
@@ -99,7 +99,7 @@ def read_new_tasks() -> list[dict]:
 def mark_tasks_done() -> int:
     tasks = []
     try:
-        lines = TASKS_PATH.read_text().splitlines()
+        lines = TASKS_PATH.read_text(encoding="utf-8").splitlines()
     except FileNotFoundError:
         return 0
     count = 0
@@ -111,7 +111,7 @@ def mark_tasks_done() -> int:
             entry["status"] = "done"
             count += 1
         tasks.append(entry)
-    TASKS_PATH.write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in tasks) + "\n")
+    TASKS_PATH.write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in tasks) + "\n", encoding="utf-8")
     return count
 
 
@@ -120,7 +120,7 @@ def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
     Telegram since the last acknowledged update (offset kept in state/)."""
     offset_path = STATE_DIR / "telegram_offset.json"
     try:
-        offset = json.loads(offset_path.read_text())["offset"]
+        offset = json.loads(offset_path.read_text(encoding="utf-8"))["offset"]
     except (FileNotFoundError, ValueError, KeyError):
         offset = 0
     data = urllib.parse.urlencode({"offset": offset, "timeout": 0}).encode()
@@ -136,7 +136,7 @@ def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
         if text and (not owner_chat_id or chat_id == str(owner_chat_id)):
             messages.append(text)
     offset_path.parent.mkdir(parents=True, exist_ok=True)
-    offset_path.write_text(json.dumps({"offset": offset}))
+    offset_path.write_text(json.dumps({"offset": offset}), encoding="utf-8")
     return messages
 
 
