@@ -164,6 +164,7 @@ def mark_tasks_done() -> int:
 def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
     """One-shot poll for the cloud agent: pull the owner's messages queued in
     Telegram since the last acknowledged update (offset kept in state/)."""
+    owners = parse_chat_ids(owner_chat_id)
     offset = read_offset()
     data = urllib.parse.urlencode({"offset": offset, "timeout": 0}).encode()
     request = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates", data=data)
@@ -175,7 +176,7 @@ def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
         message = update.get("message") or {}
         chat_id = str(message.get("chat", {}).get("id", ""))
         text = message.get("text", "")
-        if text and (not owner_chat_id or chat_id == str(owner_chat_id)):
+        if text and (not owners or chat_id in owners):
             messages.append(text)
     write_offset(offset)
     return messages
@@ -222,10 +223,15 @@ def split_message(text: str, limit: int = TELEGRAM_MAX_CHARS) -> list[str]:
     return chunks
 
 
+def parse_chat_ids(raw: str) -> set[str]:
+    """Owners are one or more chat ids, comma-separated in TELEGRAM_OWNER_CHAT_ID."""
+    return {c.strip() for c in str(raw or "").split(",") if c.strip()}
+
+
 class OwnerBot:
     def __init__(self, bot_token: str, owner_chat_id: str, audit, settings_store: SettingsStore | None = None):
         self.token = bot_token
-        self.owner_chat_id = str(owner_chat_id or "").strip()
+        self.owner_chat_ids = parse_chat_ids(owner_chat_id)
         self.audit = audit
         self.settings = settings_store or SettingsStore()
 
@@ -251,16 +257,16 @@ class OwnerBot:
     # --- Command handling ---------------------------------------------------
 
     def handle(self, chat_id: str, text: str) -> None:
-        if not self.owner_chat_id:
+        if not self.owner_chat_ids:
             if text.startswith("/start"):
                 self.send(
                     chat_id,
                     f"Ваш chat_id: {chat_id}\n"
-                    "Чтобы стать единственным владельцем, задайте переменную "
+                    "Чтобы стать владельцем, задайте переменную "
                     f"TELEGRAM_OWNER_CHAT_ID={chat_id} и перезапустите бота.",
                 )
             return
-        if chat_id != self.owner_chat_id:
+        if chat_id not in self.owner_chat_ids:
             self.audit.record("ownerbot", "stranger_ignored", chat_id=chat_id)
             return
 
@@ -304,7 +310,7 @@ class OwnerBot:
 
     def run_forever(self) -> None:
         offset = read_offset()
-        self.audit.record("ownerbot", "started", owner_set=bool(self.owner_chat_id))
+        self.audit.record("ownerbot", "started", owner_set=bool(self.owner_chat_ids))
         while True:
             try:
                 updates = self._call("getUpdates", offset=offset, timeout=50)

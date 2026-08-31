@@ -113,12 +113,15 @@ class TelegramAdapter:
         self.chat_id = chat_id
 
     def send(self, text: str) -> None:
-        payload = urllib.parse.urlencode({"chat_id": self.chat_id, "text": text}).encode()
-        request = urllib.request.Request(
-            f"https://api.telegram.org/bot{self.bot_token}/sendMessage", data=payload
-        )
-        with urllib.request.urlopen(request, timeout=30):
-            pass
+        # chat_id may hold several owners, comma-separated: notify each one.
+        recipients = [c.strip() for c in str(self.chat_id or "").split(",") if c.strip()]
+        for recipient in recipients:
+            payload = urllib.parse.urlencode({"chat_id": recipient, "text": text}).encode()
+            request = urllib.request.Request(
+                f"https://api.telegram.org/bot{self.bot_token}/sendMessage", data=payload
+            )
+            with urllib.request.urlopen(request, timeout=30):
+                pass
 
 
 class MockTelegram:
