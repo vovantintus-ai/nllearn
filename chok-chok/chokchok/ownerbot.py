@@ -107,6 +107,21 @@ def load_catalog() -> dict:
 
 
 TASKS_PATH = STATE_DIR / "tasks.jsonl"
+OFFSET_PATH = STATE_DIR / "telegram_offset.json"
+
+
+def read_offset() -> int:
+    """Last acknowledged Telegram update id + 1, persisted across restarts so a
+    crash mid-batch doesn't reprocess (and re-queue) the owner's messages."""
+    try:
+        return int(json.loads(OFFSET_PATH.read_text(encoding="utf-8"))["offset"])
+    except (FileNotFoundError, ValueError, KeyError, TypeError):
+        return 0
+
+
+def write_offset(offset: int) -> None:
+    OFFSET_PATH.parent.mkdir(parents=True, exist_ok=True)
+    OFFSET_PATH.write_text(json.dumps({"offset": offset}), encoding="utf-8")
 
 
 def append_task(text: str) -> None:
@@ -149,11 +164,7 @@ def mark_tasks_done() -> int:
 def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
     """One-shot poll for the cloud agent: pull the owner's messages queued in
     Telegram since the last acknowledged update (offset kept in state/)."""
-    offset_path = STATE_DIR / "telegram_offset.json"
-    try:
-        offset = json.loads(offset_path.read_text(encoding="utf-8"))["offset"]
-    except (FileNotFoundError, ValueError, KeyError):
-        offset = 0
+    offset = read_offset()
     data = urllib.parse.urlencode({"offset": offset, "timeout": 0}).encode()
     request = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates", data=data)
     with urllib.request.urlopen(request, timeout=30) as response:
@@ -166,8 +177,7 @@ def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
         text = message.get("text", "")
         if text and (not owner_chat_id or chat_id == str(owner_chat_id)):
             messages.append(text)
-    offset_path.parent.mkdir(parents=True, exist_ok=True)
-    offset_path.write_text(json.dumps({"offset": offset}), encoding="utf-8")
+    write_offset(offset)
     return messages
 
 
@@ -179,6 +189,37 @@ def format_product(product: dict) -> str:
         f"Товар: {product['link']}\n"
         f"Цены в NL: {product['bol']}"
     )
+
+
+TELEGRAM_MAX_CHARS = 4096
+
+
+def split_message(text: str, limit: int = TELEGRAM_MAX_CHARS) -> list[str]:
+    """Split text into Telegram-sized chunks, preferring line boundaries.
+
+    Telegram rejects messages longer than 4096 chars; a long /help, plan or
+    future reply must be sent in parts instead of failing silently.
+    """
+    if len(text) <= limit:
+        return [text]
+    chunks: list[str] = []
+    current = ""
+    for line in text.split("\n"):
+        while len(line) > limit:  # a single line longer than the limit: hard-split
+            if current:
+                chunks.append(current)
+                current = ""
+            chunks.append(line[:limit])
+            line = line[limit:]
+        candidate = line if not current else current + "\n" + line
+        if len(candidate) > limit:
+            chunks.append(current)
+            current = line
+        else:
+            current = candidate
+    if current:
+        chunks.append(current)
+    return chunks
 
 
 class OwnerBot:
@@ -199,12 +240,13 @@ class OwnerBot:
             return json.load(response)
 
     def send(self, chat_id: str, text: str, preview: bool = False) -> None:
-        self._call(
-            "sendMessage",
-            chat_id=chat_id,
-            text=text,
-            disable_web_page_preview="false" if preview else "true",
-        )
+        for chunk in split_message(text):
+            self._call(
+                "sendMessage",
+                chat_id=chat_id,
+                text=chunk,
+                disable_web_page_preview="false" if preview else "true",
+            )
 
     # --- Command handling ---------------------------------------------------
 
@@ -261,7 +303,7 @@ class OwnerBot:
     # --- Long-polling loop --------------------------------------------------
 
     def run_forever(self) -> None:
-        offset = 0
+        offset = read_offset()
         self.audit.record("ownerbot", "started", owner_set=bool(self.owner_chat_id))
         while True:
             try:
@@ -277,3 +319,4 @@ class OwnerBot:
                 text = message.get("text", "")
                 if chat_id and text:
                     self.handle(chat_id, text)
+                write_offset(offset)  # persist after each update so a crash never replays it

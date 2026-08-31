@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from chokchok.guardrails import AuditLog
-from chokchok.ownerbot import OwnerBot, format_product, load_catalog
+from chokchok.ownerbot import OwnerBot, format_product, load_catalog, split_message
 
 
 class _SilentBot(OwnerBot):
@@ -26,6 +26,24 @@ class CatalogTest(unittest.TestCase):
             for field in ("brand", "name", "category", "price_eur", "why", "link", "bol"):
                 self.assertTrue(product.get(field), f"{product['name']}: missing {field}")
         self.assertIn("€", format_product(products[0]))
+
+
+class SplitMessageTest(unittest.TestCase):
+    def test_short_text_is_one_chunk(self):
+        self.assertEqual(split_message("привет"), ["привет"])
+
+    def test_long_text_splits_under_limit(self):
+        text = "\n".join(f"строка {i}" for i in range(2000))
+        chunks = split_message(text, limit=4096)
+        self.assertGreater(len(chunks), 1)
+        self.assertTrue(all(len(c) <= 4096 for c in chunks))
+        # No content lost.
+        self.assertEqual("\n".join(chunks), text)
+
+    def test_single_overlong_line_is_hard_split(self):
+        chunks = split_message("x" * 10000, limit=4096)
+        self.assertTrue(all(len(c) <= 4096 for c in chunks))
+        self.assertEqual("".join(chunks), "x" * 10000)
 
 
 class OwnerOnlyTest(unittest.TestCase):

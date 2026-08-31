@@ -12,6 +12,10 @@ if (-not (Test-Path $logDir)) { New-Item -ItemType Directory -Path $logDir | Out
 $log = Join-Path $logDir "bot.log"
 
 while ($true) {
+    # Rotate the log if it passes ~5 MB so it never grows unbounded.
+    if ((Test-Path $log) -and ((Get-Item $log).Length -gt 5MB)) {
+        Move-Item -Path $log -Destination "$log.1" -Force
+    }
     $ts = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
     Add-Content -Path $log -Value "[$ts] starting chokchok bot" -Encoding utf8
     try {
