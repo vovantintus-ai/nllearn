@@ -56,7 +56,7 @@ class DigestAgent:
             f"- незакрытых платежей в Mollie: {facts['payments_open']}\n"
             f"- покупали: {', '.join(facts['top_items']) or 'ничего'}\n"
         )
-        text = self.brain.ask(self.name, DIGEST_SYSTEM, prompt)
+        text = self.brain.ask(self.name, DIGEST_SYSTEM, prompt, max_tokens=600)
         if not text:
             text = "Chok-Chok: дайджест не сформирован (см. журнал), цифры: " + prompt
         self.telegram.send(text)

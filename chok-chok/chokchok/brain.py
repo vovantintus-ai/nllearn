@@ -20,11 +20,11 @@ class ClaudeBrain:
         self.spend = spend
         self.audit = audit
 
-    def ask(self, agent: str, system: str, user: str) -> str:
+    def ask(self, agent: str, system: str, user: str, max_tokens: int = 1024) -> str:
         self.spend.check()  # raises BudgetExceededError when the day's cap is spent
         response = self.client.messages.create(
             model=self.settings.model,
-            max_tokens=16000,
+            max_tokens=max_tokens,
             system=[{"type": "text", "text": system, "cache_control": {"type": "ephemeral"}}],
             messages=[{"role": "user", "content": user}],
         )
@@ -63,7 +63,7 @@ class FakeBrain:
     def __init__(self, audit: AuditLog):
         self.audit = audit
 
-    def ask(self, agent: str, system: str, user: str) -> str:
+    def ask(self, agent: str, system: str, user: str, max_tokens: int = 1024) -> str:
         self.audit.record(agent, "llm_call_dry_run")
         if agent == "content":
             return _FAKE_SCRIPTS

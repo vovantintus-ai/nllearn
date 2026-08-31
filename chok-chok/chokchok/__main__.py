@@ -81,7 +81,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--dry-run", action="store_true", help="mock services, no keys, no cost")
     parser.add_argument("--message", default="", help="customer message / text to check")
-    parser.add_argument("--count", type=int, default=2, help="scripts to generate (content)")
+    parser.add_argument(
+        "--count", type=int, default=None,
+        help="scripts to generate (content); default = owner's content_count setting or 2",
+    )
     parser.add_argument("--topic", default="", help="topic hint (content)")
     args = parser.parse_args(argv)
 
@@ -144,8 +147,15 @@ def main(argv: list[str] | None = None) -> int:
             DigestAgent(brain, shopify, mollie, telegram, audit).run()
         elif args.command == "content":
             from .agents.content import ContentAgent
+            from .ownerbot import SettingsStore
 
-            scripts = ContentAgent(brain, audit).generate(args.count, args.topic)
+            count = args.count
+            if count is None:
+                try:
+                    count = int(SettingsStore().load().get("content_count", 2))
+                except (TypeError, ValueError):
+                    count = 2
+            scripts = ContentAgent(brain, audit).generate(count, args.topic)
             for i, script in enumerate(scripts, 1):
                 print(f"=== Сценарий {i} ===\n{script}\n")
         else:

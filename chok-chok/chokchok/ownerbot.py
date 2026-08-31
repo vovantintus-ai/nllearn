@@ -41,6 +41,37 @@ HELP_TEXT = (
 SETTINGS_KEYS = {"budget", "model", "content_count", "digest_time"}
 
 
+def validate_setting(key: str, value: str) -> str:
+    """Return "" if value is acceptable for key, else a human error message.
+
+    Settings now actually drive the agents (model/budget), so a bad value must
+    be rejected at the door rather than breaking a live API call later.
+    """
+    from .config import MODEL_PRICES_EUR
+
+    if key == "model":
+        if value not in MODEL_PRICES_EUR:
+            return "Неизвестная модель. Доступно: " + ", ".join(sorted(MODEL_PRICES_EUR))
+    elif key == "budget":
+        try:
+            if float(value) <= 0:
+                return "Бюджет должен быть больше 0."
+        except ValueError:
+            return "Бюджет — число в евро, например 3 или 5.5"
+    elif key == "content_count":
+        try:
+            if not (1 <= int(value) <= 20):
+                return "content_count — целое от 1 до 20."
+        except ValueError:
+            return "content_count — целое число, например 2."
+    elif key == "digest_time":
+        parts = value.split(":")
+        ok = len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit()
+        if not ok or not (0 <= int(parts[0]) < 24 and 0 <= int(parts[1]) < 60):
+            return "digest_time — время ЧЧ:ММ, например 08:00."
+    return ""
+
+
 class SettingsStore:
     """Owner-editable settings, stored as JSON in the repo's state/ dir."""
 
@@ -204,9 +235,13 @@ class OwnerBot:
         elif text.startswith("/set "):
             parts = text.split(maxsplit=2)
             if len(parts) == 3 and parts[1] in SETTINGS_KEYS:
-                self.settings.set(parts[1], parts[2])
-                self.audit.record("ownerbot", "setting_changed", key=parts[1], value=parts[2])
-                self.send(chat_id, f"Готово: {parts[1]} = {parts[2]}\n\n{self.settings.format()}")
+                error = validate_setting(parts[1], parts[2])
+                if error:
+                    self.send(chat_id, error)
+                else:
+                    self.settings.set(parts[1], parts[2])
+                    self.audit.record("ownerbot", "setting_changed", key=parts[1], value=parts[2])
+                    self.send(chat_id, f"Готово: {parts[1]} = {parts[2]}\n\n{self.settings.format()}")
             else:
                 self.send(chat_id, f"Не понял. Доступные ключи: {', '.join(sorted(SETTINGS_KEYS))}")
         elif text.startswith("/plan"):

@@ -42,7 +42,9 @@ class ContentAgent:
         prompt = f"Напиши {count} сценария(ев)."
         if topic_hint:
             prompt += f" Тема/повод: {topic_hint}"
-        raw = self.brain.ask(self.name, CONTENT_SYSTEM, prompt)
+        raw = self.brain.ask(
+            self.name, CONTENT_SYSTEM, prompt, max_tokens=min(4000, 500 + 700 * max(1, count))
+        )
         scripts = [part.strip() for part in raw.split("---") if part.strip()]
 
         approved: list[str] = []

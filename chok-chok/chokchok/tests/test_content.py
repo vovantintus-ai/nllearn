@@ -10,7 +10,7 @@ from chokchok.guardrails import AuditLog, ClaimFilter
 class _BadBrain:
     """Brain that produces a forbidden medical claim."""
 
-    def ask(self, agent, system, user):
+    def ask(self, agent, system, user, max_tokens=1024):
         return "Хук: Эта сыворотка лечит акне за неделю!\nПодпись: чудо-крем."
 
 

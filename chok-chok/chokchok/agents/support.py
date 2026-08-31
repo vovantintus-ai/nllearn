@@ -46,7 +46,7 @@ class SupportAgent:
             self.audit.record(self.name, "escalated", reason="skin_reaction_or_dispute")
             return ESCALATION_NOTE
 
-        draft = self.brain.ask(self.name, SUPPORT_SYSTEM, customer_message)
+        draft = self.brain.ask(self.name, SUPPORT_SYSTEM, customer_message, max_tokens=800)
         check = self.claims.check(draft)
         if not check.ok:
             # A forbidden claim slipped through: never send it, escalate.
