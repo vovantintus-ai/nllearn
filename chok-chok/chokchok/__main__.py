@@ -2,6 +2,8 @@
 
   python3 -m chokchok digest [--dry-run]
   python3 -m chokchok support --message "..." [--dry-run]
+  python3 -m chokchok content [--count N] [--topic "..."] [--dry-run]
+  python3 -m chokchok claims --message "text to check"   # exit 1 on violation
 """
 
 from __future__ import annotations
@@ -44,16 +46,33 @@ def build_context(dry_run: bool):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="chokchok")
-    parser.add_argument("command", choices=["digest", "support"])
+    parser.add_argument("command", choices=["digest", "support", "content", "claims"])
     parser.add_argument("--dry-run", action="store_true", help="mock services, no keys, no cost")
-    parser.add_argument("--message", default="", help="customer message (support command)")
+    parser.add_argument("--message", default="", help="customer message / text to check")
+    parser.add_argument("--count", type=int, default=2, help="scripts to generate (content)")
+    parser.add_argument("--topic", default="", help="topic hint (content)")
     args = parser.parse_args(argv)
+
+    if args.command == "claims":
+        # Offline guardrail check - lets any process (including a cloud
+        # routine session writing its own copy) validate text before publish.
+        from .guardrails import ClaimFilter
+
+        check = ClaimFilter().check(args.message)
+        print("OK" if check.ok else f"BLOCKED: {check.violations}")
+        return 0 if check.ok else 1
 
     settings, audit, brain, shopify, mollie, telegram = build_context(args.dry_run)
 
     try:
         if args.command == "digest":
             DigestAgent(brain, shopify, mollie, telegram, audit).run()
+        elif args.command == "content":
+            from .agents.content import ContentAgent
+
+            scripts = ContentAgent(brain, audit).generate(args.count, args.topic)
+            for i, script in enumerate(scripts, 1):
+                print(f"=== Сценарий {i} ===\n{script}\n")
         else:
             if not args.message:
                 parser.error("support requires --message")

@@ -47,12 +47,24 @@ class ClaudeBrain:
         return next((b.text for b in response.content if b.type == "text"), "")
 
 
+_FAKE_SCRIPTS = """\
+Хук: Твой санскрин врёт тебе.
+Сценарий: SPF в Европе часто липкий... корейские фильтры — как крем.
+Подпись: Топ-3 корейских SPF без белого налёта. #koreanskincare #kbeautynl #spf #zonnebrand #skincare
+---
+Хук: Рутина ухода дешевле одного люкс-крема.
+Сценарий: Тонер + сыворотка + крем, всё вместе до 50 евро. Показываю состав.
+Подпись: Полная K-beauty рутина до 50 €. #kbeauty #huidverzorging #routine #cosrx #skincaretips"""
+
+
 class FakeBrain:
-    """Dry-run brain: echoes a deterministic summary of what it was asked."""
+    """Dry-run brain: deterministic output, zero network, zero cost."""
 
     def __init__(self, audit: AuditLog):
         self.audit = audit
 
     def ask(self, agent: str, system: str, user: str) -> str:
         self.audit.record(agent, "llm_call_dry_run")
+        if agent == "content":
+            return _FAKE_SCRIPTS
         return f"[dry-run:{agent}] {user[:400]}"
