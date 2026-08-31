@@ -6,6 +6,9 @@
   python3 -m chokchok claims --message "text to check"   # exit 1 on violation
   python3 -m chokchok catalog                            # print starter catalog
   python3 -m chokchok bot                                # run owner-only Telegram bot
+  python3 -m chokchok inbox                              # cloud agent: fetch owner's messages
+  python3 -m chokchok send --message "..."               # cloud agent: message the owner
+  python3 -m chokchok tasks-done                         # cloud agent: mark queued tasks done
 """
 
 from __future__ import annotations
@@ -48,7 +51,10 @@ def build_context(dry_run: bool):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="chokchok")
-    parser.add_argument("command", choices=["digest", "support", "content", "claims", "catalog", "bot"])
+    parser.add_argument(
+        "command",
+        choices=["digest", "support", "content", "claims", "catalog", "bot", "inbox", "send", "tasks-done"],
+    )
     parser.add_argument("--dry-run", action="store_true", help="mock services, no keys, no cost")
     parser.add_argument("--message", default="", help="customer message / text to check")
     parser.add_argument("--count", type=int, default=2, help="scripts to generate (content)")
@@ -72,6 +78,30 @@ def main(argv: list[str] | None = None) -> int:
         OwnerBot(
             settings.telegram_bot_token, settings.telegram_owner_chat_id, AuditLog(settings.state_dir)
         ).run_forever()
+        return 0
+
+    if args.command in ("inbox", "send", "tasks-done"):
+        from .ownerbot import fetch_owner_messages, mark_tasks_done, read_new_tasks
+
+        settings = Settings()
+        if args.command == "tasks-done":
+            print(f"marked done: {mark_tasks_done()}")
+            return 0
+        if not settings.telegram_bot_token:
+            parser.error(f"{args.command} requires TELEGRAM_BOT_TOKEN")
+        if args.command == "send":
+            if not args.message:
+                parser.error("send requires --message")
+            TelegramAdapter(settings.telegram_bot_token, settings.telegram_owner_chat_id).send(
+                args.message
+            )
+            return 0
+        for text in fetch_owner_messages(
+            settings.telegram_bot_token, settings.telegram_owner_chat_id
+        ):
+            print(f"TELEGRAM: {text}")
+        for task in read_new_tasks():
+            print(f"QUEUED: {task['task']}")
         return 0
 
     if args.command == "claims":

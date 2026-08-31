@@ -20,14 +20,50 @@ import urllib.request
 from pathlib import Path
 
 CATALOG_PATH = Path(__file__).parent / "catalog.json"
+# Owner-editable state, committed to git so every cloud session sees it.
+STATE_DIR = Path(__file__).parent.parent / "state"
 
 HELP_TEXT = (
     "Chok-Chok — пульт владельца.\n"
     "/catalog — стартовый каталог: 12 товаров с ценами и ссылками\n"
+    "/settings — текущие настройки системы\n"
+    "/set <ключ> <значение> — изменить настройку. Ключи:\n"
+    "   budget — дневной лимит API, € (пример: /set budget 5)\n"
+    "   model — модель агентов (пример: /set model claude-haiku-4-5)\n"
+    "   content_count — сценариев в день (пример: /set content_count 3)\n"
     "/plan — где лежит бизнес-план\n"
     "/help — это сообщение\n"
+    "Любой другой текст — поручение системе: облачный агент прочитает его "
+    "при ближайшем запуске (3 раза в день), выполнит и ответит здесь.\n"
     "Бот отвечает только владельцу."
 )
+
+SETTINGS_KEYS = {"budget", "model", "content_count", "digest_time"}
+
+
+class SettingsStore:
+    """Owner-editable settings, stored as JSON in the repo's state/ dir."""
+
+    def __init__(self, path: Path | None = None):
+        self.path = Path(path) if path else STATE_DIR / "settings.json"
+
+    def load(self) -> dict:
+        try:
+            return json.loads(self.path.read_text())
+        except (FileNotFoundError, ValueError):
+            return {}
+
+    def set(self, key: str, value: str) -> None:
+        data = self.load()
+        data[key] = value
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.path.write_text(json.dumps(data, ensure_ascii=False, indent=2))
+
+    def format(self) -> str:
+        data = self.load()
+        if not data:
+            return "Настройки не менялись — действуют значения по умолчанию (budget 3 €, model claude-opus-5, content_count 2)."
+        return "Текущие настройки:\n" + "\n".join(f"{k} = {v}" for k, v in sorted(data.items()))
 
 PLAN_TEXT = (
     "Бизнес-план (части I–V) — артефакт «Chok-Chok» в галерее claude.ai/code/artifacts.\n"
@@ -37,6 +73,71 @@ PLAN_TEXT = (
 
 def load_catalog() -> dict:
     return json.loads(CATALOG_PATH.read_text())
+
+
+TASKS_PATH = STATE_DIR / "tasks.jsonl"
+
+
+def append_task(text: str) -> None:
+    """Queue a free-form owner instruction for the cloud agent's next run."""
+    import datetime as _dt
+
+    TASKS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    entry = {"ts": _dt.datetime.now(_dt.timezone.utc).isoformat(), "task": text, "status": "new"}
+    with TASKS_PATH.open("a") as fh:
+        fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
+def read_new_tasks() -> list[dict]:
+    try:
+        lines = TASKS_PATH.read_text().splitlines()
+    except FileNotFoundError:
+        return []
+    return [json.loads(line) for line in lines if line and json.loads(line).get("status") == "new"]
+
+
+def mark_tasks_done() -> int:
+    tasks = []
+    try:
+        lines = TASKS_PATH.read_text().splitlines()
+    except FileNotFoundError:
+        return 0
+    count = 0
+    for line in lines:
+        if not line:
+            continue
+        entry = json.loads(line)
+        if entry.get("status") == "new":
+            entry["status"] = "done"
+            count += 1
+        tasks.append(entry)
+    TASKS_PATH.write_text("\n".join(json.dumps(t, ensure_ascii=False) for t in tasks) + "\n")
+    return count
+
+
+def fetch_owner_messages(token: str, owner_chat_id: str) -> list[str]:
+    """One-shot poll for the cloud agent: pull the owner's messages queued in
+    Telegram since the last acknowledged update (offset kept in state/)."""
+    offset_path = STATE_DIR / "telegram_offset.json"
+    try:
+        offset = json.loads(offset_path.read_text())["offset"]
+    except (FileNotFoundError, ValueError, KeyError):
+        offset = 0
+    data = urllib.parse.urlencode({"offset": offset, "timeout": 0}).encode()
+    request = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates", data=data)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        updates = json.load(response)
+    messages: list[str] = []
+    for update in updates.get("result", []):
+        offset = update["update_id"] + 1
+        message = update.get("message") or {}
+        chat_id = str(message.get("chat", {}).get("id", ""))
+        text = message.get("text", "")
+        if text and (not owner_chat_id or chat_id == str(owner_chat_id)):
+            messages.append(text)
+    offset_path.parent.mkdir(parents=True, exist_ok=True)
+    offset_path.write_text(json.dumps({"offset": offset}))
+    return messages
 
 
 def format_product(product: dict) -> str:
@@ -50,10 +151,11 @@ def format_product(product: dict) -> str:
 
 
 class OwnerBot:
-    def __init__(self, bot_token: str, owner_chat_id: str, audit):
+    def __init__(self, bot_token: str, owner_chat_id: str, audit, settings_store: SettingsStore | None = None):
         self.token = bot_token
         self.owner_chat_id = str(owner_chat_id or "").strip()
         self.audit = audit
+        self.settings = settings_store or SettingsStore()
 
     # --- Bot API ------------------------------------------------------------
 
@@ -97,10 +199,29 @@ class OwnerBot:
                 # hosting images ourselves.
                 self.send(chat_id, format_product(product), preview=True)
             self.audit.record("ownerbot", "catalog_sent", items=len(catalog["products"]))
+        elif text.startswith("/settings"):
+            self.send(chat_id, self.settings.format())
+        elif text.startswith("/set "):
+            parts = text.split(maxsplit=2)
+            if len(parts) == 3 and parts[1] in SETTINGS_KEYS:
+                self.settings.set(parts[1], parts[2])
+                self.audit.record("ownerbot", "setting_changed", key=parts[1], value=parts[2])
+                self.send(chat_id, f"Готово: {parts[1]} = {parts[2]}\n\n{self.settings.format()}")
+            else:
+                self.send(chat_id, f"Не понял. Доступные ключи: {', '.join(sorted(SETTINGS_KEYS))}")
         elif text.startswith("/plan"):
             self.send(chat_id, PLAN_TEXT)
-        else:
+        elif text.startswith("/"):
             self.send(chat_id, HELP_TEXT)
+        else:
+            # Free-form instruction: queue it for the cloud agent's next run.
+            append_task(text)
+            self.audit.record("ownerbot", "task_queued", length=len(text))
+            self.send(
+                chat_id,
+                "Принял как поручение. Облачный агент выполнит его при ближайшем "
+                "запуске (3 раза в день) и отчитается здесь.",
+            )
 
     # --- Long-polling loop --------------------------------------------------
 
