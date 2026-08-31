@@ -4,6 +4,8 @@
   python3 -m chokchok support --message "..." [--dry-run]
   python3 -m chokchok content [--count N] [--topic "..."] [--dry-run]
   python3 -m chokchok claims --message "text to check"   # exit 1 on violation
+  python3 -m chokchok catalog                            # print starter catalog
+  python3 -m chokchok bot                                # run owner-only Telegram bot
 """
 
 from __future__ import annotations
@@ -46,12 +48,31 @@ def build_context(dry_run: bool):
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="chokchok")
-    parser.add_argument("command", choices=["digest", "support", "content", "claims"])
+    parser.add_argument("command", choices=["digest", "support", "content", "claims", "catalog", "bot"])
     parser.add_argument("--dry-run", action="store_true", help="mock services, no keys, no cost")
     parser.add_argument("--message", default="", help="customer message / text to check")
     parser.add_argument("--count", type=int, default=2, help="scripts to generate (content)")
     parser.add_argument("--topic", default="", help="topic hint (content)")
     args = parser.parse_args(argv)
+
+    if args.command == "catalog":
+        from .ownerbot import format_product, load_catalog
+
+        for product in load_catalog()["products"]:
+            print(format_product(product) + "\n")
+        return 0
+
+    if args.command == "bot":
+        from .guardrails import AuditLog
+        from .ownerbot import OwnerBot
+
+        settings = Settings()
+        if not settings.telegram_bot_token:
+            parser.error("bot requires TELEGRAM_BOT_TOKEN")
+        OwnerBot(
+            settings.telegram_bot_token, settings.telegram_owner_chat_id, AuditLog(settings.state_dir)
+        ).run_forever()
+        return 0
 
     if args.command == "claims":
         # Offline guardrail check - lets any process (including a cloud
