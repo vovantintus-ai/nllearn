@@ -1,0 +1,17 @@
+[Unit]
+Description=Dauwlab owner Telegram bot (chokchok)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Adjust if you clone elsewhere:
+WorkingDirectory=/opt/chokchok/nllearn/chok-chok
+ExecStart=/usr/bin/python3 -m chokchok bot
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONUTF8=1
+
+[Install]
+WantedBy=multi-user.target
