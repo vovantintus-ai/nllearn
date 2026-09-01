@@ -132,3 +132,42 @@ class MockTelegram:
         self.sent.append(text)
         print("--- Telegram (dry-run) ---")
         print(text)
+
+
+class TelegramChannel:
+    """Publish content to a public Telegram channel (bot must be an admin).
+
+    Text-only posts use sendMessage; when a media URL is given, sendPhoto /
+    sendVideo carry the creative with the caption.
+    """
+
+    def __init__(self, bot_token: str, channel_id: str):
+        self.bot_token = bot_token
+        self.channel_id = channel_id
+
+    def _api(self, method: str, params: dict) -> None:
+        data = urllib.parse.urlencode({"chat_id": self.channel_id, **params}).encode()
+        request = urllib.request.Request(
+            f"https://api.telegram.org/bot{self.bot_token}/{method}", data=data
+        )
+        with urllib.request.urlopen(request, timeout=30):
+            pass
+
+    def post(self, text: str, photo_url: str = "", video_url: str = "") -> None:
+        if video_url:
+            self._api("sendVideo", {"video": video_url, "caption": text})
+        elif photo_url:
+            self._api("sendPhoto", {"photo": photo_url, "caption": text})
+        else:
+            self._api("sendMessage", {"text": text})
+
+
+class MockTelegramChannel:
+    def __init__(self):
+        self.posted: list[dict] = []
+
+    def post(self, text: str, photo_url: str = "", video_url: str = "") -> None:
+        self.posted.append({"text": text, "photo": photo_url, "video": video_url})
+        print("--- Telegram channel (dry-run) ---")
+        print((video_url and f"[video {video_url}] ") or (photo_url and f"[photo {photo_url}] ") or "")
+        print(text)

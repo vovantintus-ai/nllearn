@@ -22,9 +22,11 @@ from .adapters import (
     MockMollie,
     MockShopify,
     MockTelegram,
+    MockTelegramChannel,
     MollieAdapter,
     ShopifyAdapter,
     TelegramAdapter,
+    TelegramChannel,
 )
 from .agents.digest import DigestAgent
 from .agents.support import SupportAgent
@@ -72,12 +74,23 @@ def build_context(dry_run: bool):
     )
 
 
+def _build_channel(dry_run: bool, parser):
+    settings = Settings()
+    if dry_run:
+        return MockTelegramChannel()
+    if not settings.telegram_bot_token:
+        parser.error("channel publish requires TELEGRAM_BOT_TOKEN")
+    if not settings.telegram_channel_id:
+        parser.error("channel publish requires TELEGRAM_CHANNEL_ID (bot must be channel admin)")
+    return TelegramChannel(settings.telegram_bot_token, settings.telegram_channel_id)
+
+
 def main(argv: list[str] | None = None) -> int:
     load_dotenv()
     parser = argparse.ArgumentParser(prog="chokchok")
     parser.add_argument(
         "command",
-        choices=["digest", "support", "content", "claims", "catalog", "bot", "inbox", "send", "tasks-done"],
+        choices=["digest", "support", "content", "claims", "catalog", "bot", "inbox", "send", "tasks-done", "publish"],
     )
     parser.add_argument("--dry-run", action="store_true", help="mock services, no keys, no cost")
     parser.add_argument("--message", default="", help="customer message / text to check")
@@ -86,6 +99,9 @@ def main(argv: list[str] | None = None) -> int:
         help="scripts to generate (content); default = owner's content_count setting or 2",
     )
     parser.add_argument("--topic", default="", help="topic hint (content)")
+    parser.add_argument("--photo", default="", help="image URL to attach (publish)")
+    parser.add_argument("--video", default="", help="video URL to attach (publish)")
+    parser.add_argument("--publish", action="store_true", help="auto-post generated content to the channel")
     args = parser.parse_args(argv)
 
     if args.command == "catalog":
@@ -96,7 +112,6 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "bot":
-        from .guardrails import AuditLog
         from .ownerbot import OwnerBot
 
         settings = Settings()
@@ -140,6 +155,19 @@ def main(argv: list[str] | None = None) -> int:
         print("OK" if check.ok else f"BLOCKED: {check.violations}")
         return 0 if check.ok else 1
 
+    if args.command == "publish":
+        from .agents.publisher import ChannelPublisher
+
+        if not args.message:
+            parser.error("publish requires --message")
+        channel = _build_channel(args.dry_run, parser)
+        settings = Settings()
+        ok = ChannelPublisher(channel, AuditLog(settings.state_dir)).publish(
+            args.message, args.photo, args.video
+        )
+        print("PUBLISHED" if ok else "BLOCKED (forbidden claim)")
+        return 0 if ok else 1
+
     settings, audit, brain, shopify, mollie, telegram = build_context(args.dry_run)
 
     try:
@@ -156,8 +184,15 @@ def main(argv: list[str] | None = None) -> int:
                 except (TypeError, ValueError):
                     count = 2
             scripts = ContentAgent(brain, audit).generate(count, args.topic)
+            publisher = None
+            if args.publish:
+                from .agents.publisher import ChannelPublisher
+
+                publisher = ChannelPublisher(_build_channel(args.dry_run, parser), audit)
             for i, script in enumerate(scripts, 1):
                 print(f"=== Сценарий {i} ===\n{script}\n")
+                if publisher:
+                    print("→ канал: опубликовано" if publisher.publish(script) else "→ канал: заблокировано ClaimFilter")
         else:
             if not args.message:
                 parser.error("support requires --message")

@@ -55,6 +55,10 @@ class Settings:
     telegram_owner_chat_id: str = field(
         default_factory=lambda: os.environ.get("TELEGRAM_OWNER_CHAT_ID", "")
     )
+    # Public channel the content pipeline auto-posts to (bot must be admin).
+    telegram_channel_id: str = field(
+        default_factory=lambda: os.environ.get("TELEGRAM_CHANNEL_ID", "")
+    )
     # Where the audit log and spend counters live.
     state_dir: Path = field(
         default_factory=lambda: Path(os.environ.get("CHOKCHOK_STATE_DIR", "var"))
