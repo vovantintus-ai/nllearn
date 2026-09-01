@@ -80,9 +80,12 @@ def _build_channel(dry_run: bool, parser):
         return MockTelegramChannel()
     if not settings.telegram_bot_token:
         parser.error("channel publish requires TELEGRAM_BOT_TOKEN")
-    if not settings.telegram_channel_id:
-        parser.error("channel publish requires TELEGRAM_CHANNEL_ID (bot must be channel admin)")
-    return TelegramChannel(settings.telegram_bot_token, settings.telegram_channel_id)
+    # Prefer a public channel; if none is set, fall back to the owners' chats so
+    # content still lands in Telegram with no extra setup.
+    target = settings.telegram_channel_id or settings.telegram_owner_chat_id
+    if not target:
+        parser.error("publish requires TELEGRAM_CHANNEL_ID or TELEGRAM_OWNER_CHAT_ID")
+    return TelegramChannel(settings.telegram_bot_token, target)
 
 
 def main(argv: list[str] | None = None) -> int:

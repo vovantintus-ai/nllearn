@@ -146,12 +146,16 @@ class TelegramChannel:
         self.channel_id = channel_id
 
     def _api(self, method: str, params: dict) -> None:
-        data = urllib.parse.urlencode({"chat_id": self.channel_id, **params}).encode()
-        request = urllib.request.Request(
-            f"https://api.telegram.org/bot{self.bot_token}/{method}", data=data
-        )
-        with urllib.request.urlopen(request, timeout=30):
-            pass
+        # channel_id may be a public channel OR a comma-separated list of owner
+        # chats (fallback when no channel exists): deliver to each target.
+        targets = [c.strip() for c in str(self.channel_id or "").split(",") if c.strip()]
+        for target in targets:
+            data = urllib.parse.urlencode({"chat_id": target, **params}).encode()
+            request = urllib.request.Request(
+                f"https://api.telegram.org/bot{self.bot_token}/{method}", data=data
+            )
+            with urllib.request.urlopen(request, timeout=30):
+                pass
 
     def post(self, text: str, photo_url: str = "", video_url: str = "") -> None:
         if video_url:
