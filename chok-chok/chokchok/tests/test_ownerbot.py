@@ -19,9 +19,9 @@ class _SilentBot(OwnerBot):
 
 
 class CatalogTest(unittest.TestCase):
-    def test_catalog_has_twelve_complete_products(self):
+    def test_catalog_products_complete(self):
         products = load_catalog()["products"]
-        self.assertEqual(len(products), 12)
+        self.assertGreaterEqual(len(products), 24)  # expanded by demand; grows over time
         for product in products:
             for field in ("brand", "name", "category", "price_eur", "why", "link", "bol"):
                 self.assertTrue(product.get(field), f"{product['name']}: missing {field}")
@@ -83,7 +83,7 @@ class OwnerOnlyTest(unittest.TestCase):
         bot = self._bot(owner="111")
         bot.handle("111", "/catalog")
         # Intro message + one card per product.
-        self.assertEqual(len(bot.outbox), 13)
+        self.assertEqual(len(bot.outbox), 1 + len(load_catalog()["products"]))
 
     def test_two_owners_both_answered_stranger_ignored(self):
         bot = self._bot(owner="111,222")
