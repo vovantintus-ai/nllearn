@@ -1,0 +1,5 @@
+var/
+__pycache__/
+.env
+state/telegram.json
+state/telegram_offset.json

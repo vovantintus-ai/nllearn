@@ -1,0 +1,258 @@
+{
+  "updated": "2026-09-01",
+  "note": "Стартовый каталог Dauwlab, расширенный по спросу (TikTok/YesStyle/Stylevana 2026). Цены — ориентир розницы NL в евро; проверять реальным прайсом поставщика.",
+  "products": [
+    {
+      "brand": "Beauty of Joseon",
+      "name": "Relief Sun: Rice + Probiotics SPF50+",
+      "category": "SPF",
+      "price_eur": 16,
+      "why": "Самый вирусный санскрин мира: не липнет, без белого налёта. Корейских SPF почти нет в Etos/Douglas — главный пробел рынка NL.",
+      "link": "https://beautyofjoseon.com/products/relief-sun-rice-probiotics",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=beauty+of+joseon+relief+sun"
+    },
+    {
+      "brand": "Beauty of Joseon",
+      "name": "Glow Deep Serum: Rice + Alpha-Arbutin",
+      "category": "Сыворотка",
+      "price_eur": 17,
+      "why": "Хит против пигментации и тусклости; пара к Relief Sun — готовый набор.",
+      "link": "https://beautyofjoseon.com/products/glow-deep-serum-rice-alpha-arbutin",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=beauty+of+joseon+glow+deep+serum"
+    },
+    {
+      "brand": "COSRX",
+      "name": "Advanced Snail 96 Mucin Power Essence",
+      "category": "Эссенция",
+      "price_eur": 22,
+      "why": "Легенда K-beauty, миллиарды просмотров #snailmucin. Узнаваемость = низкая цена привлечения.",
+      "link": "https://www.cosrx.com/products/advanced-snail-96-mucin-power-essence",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=cosrx+snail+96+essence"
+    },
+    {
+      "brand": "COSRX",
+      "name": "Low pH Good Morning Gel Cleanser",
+      "category": "Очищение",
+      "price_eur": 12,
+      "why": "Товар-магнит с низким чеком: заманивает первую покупку, тянет в корзину сыворотку.",
+      "link": "https://www.cosrx.com/products/low-ph-good-morning-gel-cleanser",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=cosrx+low+ph+cleanser"
+    },
+    {
+      "brand": "Anua",
+      "name": "Heartleaf 77% Soothing Toner",
+      "category": "Тонер",
+      "price_eur": 21,
+      "why": "Стандарт для чувствительной/реактивной кожи — ядро нашей ниши. Огромный TikTok-спрос в 2026.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=anua+heartleaf+77+toner",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=anua+heartleaf+77+toner"
+    },
+    {
+      "brand": "Anua",
+      "name": "Heartleaf Pore Control Cleansing Oil",
+      "category": "Очищение",
+      "price_eur": 24,
+      "why": "Виральное гидрофильное масло; первый шаг корейского двойного очищения.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=anua+heartleaf+cleansing+oil",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=anua+heartleaf+cleansing+oil"
+    },
+    {
+      "brand": "Biodance",
+      "name": "Bio-Collagen Real Deep Mask (4 шт)",
+      "category": "Маска",
+      "price_eur": 19,
+      "why": "Феномен TikTok 2025–26: ночная маска, которая становится прозрачной. В NL офлайн почти не найти.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=biodance+bio+collagen+mask",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=biodance+bio+collagen+mask"
+    },
+    {
+      "brand": "Medicube",
+      "name": "PDRN Pink Peptide Serum",
+      "category": "Сыворотка",
+      "price_eur": 29,
+      "why": "PDRN — ингредиент №1 в 2026 (тренд «лососевая ДНК»). Ранний вход в тренд = максимальная маржа.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=medicube+pdrn+pink+peptide+serum",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=medicube+pdrn+pink+peptide+serum"
+    },
+    {
+      "brand": "Medicube",
+      "name": "Zero Pore Pads 2.0",
+      "category": "Пэды",
+      "price_eur": 25,
+      "why": "Бестселлер для пор/жирной кожи; расходник — идеален для refill-подписки.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=medicube+zero+pore+pads",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=medicube+zero+pore+pads"
+    },
+    {
+      "brand": "Skin1004",
+      "name": "Madagascar Centella Ampoule",
+      "category": "Ампула",
+      "price_eur": 18,
+      "why": "Центелла — базовый успокаивающий актив; сегмент чувствительной кожи, высокая лояльность.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=skin1004+centella+ampoule",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=skin1004+centella+ampoule"
+    },
+    {
+      "brand": "Torriden",
+      "name": "Dive-In Low Molecule Hyaluronic Serum",
+      "category": "Сыворотка",
+      "price_eur": 18,
+      "why": "Увлажнение-бестселлер; «chok-chok эффект» в чистом виде — имя магазина в каждом обзоре.",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=torriden+dive+in+serum",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=torriden+dive+in+serum"
+    },
+    {
+      "brand": "Mixsoon",
+      "name": "Bean Essence",
+      "category": "Эссенция",
+      "price_eur": 20,
+      "why": "Виральная «пилинг-эссенция»; сильный контент-крючок (скатывается на глазах в ролике).",
+      "link": "https://www.bol.com/nl/nl/s/?searchtext=mixsoon+bean+essence",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=mixsoon+bean+essence"
+    },
+    {
+      "brand": "Laneige",
+      "name": "Lip Sleeping Mask (Berry)",
+      "category": "Уход за губами",
+      "price_eur": 22,
+      "why": "Культовый ночной бальзам для губ, вечный бестселлер и подарок-магнит. Огромный органический спрос, идеален как допродажа к заказу.",
+      "link": "https://www.google.com/search?q=Laneige+Lip+Sleeping+Mask+%28Berry%29+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Laneige+Lip+Sleeping+Mask+%28Berry%29"
+    },
+    {
+      "brand": "Numbuzin",
+      "name": "No.3 Skin Brightening Serum",
+      "category": "Сыворотка",
+      "price_eur": 27,
+      "why": "Вирусная сыворотка для «стеклянной кожи» — один из топов TikTok 2026. Ниацинамид, выравнивание тона.",
+      "link": "https://www.google.com/search?q=Numbuzin+No.3+Skin+Brightening+Serum+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Numbuzin+No.3+Skin+Brightening+Serum"
+    },
+    {
+      "brand": "Round Lab",
+      "name": "1025 Dokdo Toner",
+      "category": "Тонер",
+      "price_eur": 19,
+      "why": "Бестселлер минеральный тонер: мягкое увлажнение для всех типов. Стабильно в топах Stylevana/YesStyle.",
+      "link": "https://www.google.com/search?q=Round+Lab+1025+Dokdo+Toner+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Round+Lab+1025+Dokdo+Toner"
+    },
+    {
+      "brand": "Round Lab",
+      "name": "Birch Juice Moisturizing Sunscreen SPF50+",
+      "category": "SPF",
+      "price_eur": 18,
+      "why": "Топовый увлажняющий санскрин, сезонный пик спроса. SPF-категория лидирует в продажах 2026.",
+      "link": "https://www.google.com/search?q=Round+Lab+Birch+Juice+Moisturizing+Sunscreen+SPF50%2B+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Round+Lab+Birch+Juice+Moisturizing+Sunscreen+SPF50%2B"
+    },
+    {
+      "brand": "SKIN1004",
+      "name": "Madagascar Centella Light Cleansing Oil",
+      "category": "Очищение",
+      "price_eur": 20,
+      "why": "Гидрофильное масло №1 на YesStyle/Stylevana 2026. Успокаивающая центелла, шаг двойного очищения.",
+      "link": "https://www.google.com/search?q=SKIN1004+Madagascar+Centella+Light+Cleansing+Oil+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=SKIN1004+Madagascar+Centella+Light+Cleansing+Oil"
+    },
+    {
+      "brand": "SOME BY MI",
+      "name": "AHA-BHA-PHA 30 Days Miracle Toner",
+      "category": "Тонер",
+      "price_eur": 19,
+      "why": "Легендарный отшелушивающий тонер для проблемной кожи — многолетний бестселлер, стабильный спрос.",
+      "link": "https://www.google.com/search?q=SOME+BY+MI+AHA-BHA-PHA+30+Days+Miracle+Toner+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=SOME+BY+MI+AHA-BHA-PHA+30+Days+Miracle+Toner"
+    },
+    {
+      "brand": "Isntree",
+      "name": "Hyaluronic Acid Watery Sun Gel SPF50+",
+      "category": "SPF",
+      "price_eur": 19,
+      "why": "Лёгкий увлажняющий химический санскрин-гель, любимец обзоров. Второй SPF-вариант под сезон.",
+      "link": "https://www.google.com/search?q=Isntree+Hyaluronic+Acid+Watery+Sun+Gel+SPF50%2B+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Isntree+Hyaluronic+Acid+Watery+Sun+Gel+SPF50%2B"
+    },
+    {
+      "brand": "Anua",
+      "name": "Niacinamide 10% + TXA 4% Serum",
+      "category": "Сыворотка",
+      "price_eur": 22,
+      "why": "Осветляющая сыворотка Anua — пара к Heartleaf-тонеру, растёт вслед за брендом в 2026.",
+      "link": "https://www.google.com/search?q=Anua+Niacinamide+10%25+%2B+TXA+4%25+Serum+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Anua+Niacinamide+10%25+%2B+TXA+4%25+Serum"
+    },
+    {
+      "brand": "Beauty of Joseon",
+      "name": "Revive Eye Serum: Ginseng + Retinal",
+      "category": "Уход за глазами",
+      "price_eur": 17,
+      "why": "Популярная сыворотка для глаз (женьшень + ретиналь). Закрывает пробел «уход за глазами» в каталоге.",
+      "link": "https://www.google.com/search?q=Beauty+of+Joseon+Revive+Eye+Serum%3A+Ginseng+%2B+Retinal+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Beauty+of+Joseon+Revive+Eye+Serum%3A+Ginseng+%2B+Retinal"
+    },
+    {
+      "brand": "COSRX",
+      "name": "Advanced Snail Peptide Eye Cream",
+      "category": "Уход за глазами",
+      "price_eur": 22,
+      "why": "Расширение легендарной snail-линейки на уход за глазами — узнаваемость бренда тянет продажи.",
+      "link": "https://www.google.com/search?q=COSRX+Advanced+Snail+Peptide+Eye+Cream+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=COSRX+Advanced+Snail+Peptide+Eye+Cream"
+    },
+    {
+      "brand": "Medicube",
+      "name": "Collagen Night Wrapping Mask",
+      "category": "Маска",
+      "price_eur": 30,
+      "why": "Вирусная ночная коллаген-маска Medicube — тренд overnight-ухода, высокая маржа.",
+      "link": "https://www.google.com/search?q=Medicube+Collagen+Night+Wrapping+Mask+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Medicube+Collagen+Night+Wrapping+Mask"
+    },
+    {
+      "brand": "Beauty of Joseon",
+      "name": "Dynasty Cream",
+      "category": "Крем",
+      "price_eur": 22,
+      "why": "Питательный крем — завершает рутину BoJ, поднимает средний чек.",
+      "link": "https://www.google.com/search?q=Beauty+of+Joseon+Dynasty+Cream+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Beauty+of+Joseon+Dynasty+Cream"
+    },
+    {
+      "brand": "d'Alba",
+      "name": "White Truffle First Spray Serum",
+      "category": "Спрей-сыворотка",
+      "price_eur": 30,
+      "why": "Вирусная спрей-сыворотка с трюфелем, топ на Amazon/TikTok. Премиальный чек.",
+      "link": "https://www.google.com/search?q=d%27Alba+White+Truffle+First+Spray+Serum+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=d%27Alba+White+Truffle+First+Spray+Serum"
+    },
+    {
+      "brand": "TirTir",
+      "name": "Mask Fit Red Cushion",
+      "category": "Тон (кушон)",
+      "price_eur": 25,
+      "why": "Один из самых вирусных кушонов K-beauty 2024–26, широкая палитра оттенков. Расширяет каталог в макияж.",
+      "link": "https://www.google.com/search?q=TirTir+Mask+Fit+Red+Cushion+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=TirTir+Mask+Fit+Red+Cushion"
+    },
+    {
+      "brand": "rom&nd",
+      "name": "Juicy Lasting Tint",
+      "category": "Губы (тинт)",
+      "price_eur": 11,
+      "why": "Вирусный тинт для губ, низкий чек-магнит для первой покупки и молодой TikTok-аудитории.",
+      "link": "https://www.google.com/search?q=rom%26nd+Juicy+Lasting+Tint+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=rom%26nd+Juicy+Lasting+Tint"
+    },
+    {
+      "brand": "Mediheal",
+      "name": "Tea Tree / Madecassoside Sheet Mask (10 шт)",
+      "category": "Маска",
+      "price_eur": 15,
+      "why": "Тканевые маски набором — дешёвый объём и идеальный товар под refill-подписку.",
+      "link": "https://www.google.com/search?q=Mediheal+Tea+Tree+%2F+Madecassoside+Sheet+Mask+%2810+%D1%88%D1%82%29+korean+skincare",
+      "bol": "https://www.bol.com/nl/nl/s/?searchtext=Mediheal+Tea+Tree+%2F+Madecassoside+Sheet+Mask+%2810+%D1%88%D1%82%29"
+    }
+  ]
+}
